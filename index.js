@@ -1,7 +1,4 @@
-import {
-  generateRegistrationOptions, verifyRegistrationResponse,
-  generateAuthenticationOptions, verifyAuthenticationResponse
-} from '@simplewebauthn/server';
+'@simplewebauthn/server';
 
 const cors = (env) => ({
   'Access-Control-Allow-Origin': env.ORIGIN,
@@ -52,7 +49,8 @@ export default {
    if(action==='auth-options') {
     const creds=await db(env,`ombugo_biometric_credentials?user_id=eq.${uid}&select=credential_id,transports`);
     if(!creds.length) throw new Error('No biometric credential registered for this teacher');
-    const options=await generateAuthenticationOptions({rpID:env.RP_ID,allowCredentials:creds.map(c=>({id:c.credential_id,type:'public-key',transports:c.transports||[]})),userVerification:'required'});
+    const options=await generateAuthenticationOptions({rpID:env.RP_ID,allowCredentials:creds.map(c=>({id:c.cr  if (!r.ok) { const k=env.SUPABASE_SERVICE_ROLE_KEY||''; throw new Error(`Database request failed (${r.status}). Key check: ${k?k.slice(0,10):'MISSING'}, length ${k.length}`); }
+      edential_id,type:'public-key',transports:c.transports||[]})),userVerification:'required'});
     await env.KV_BINDING.put(`auth:${uid}`,options.challenge,{expirationTtl:180}); return json(options,200,env);
    }
    if(action==='auth-verify') {
