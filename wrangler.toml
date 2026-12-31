@@ -2,12 +2,14 @@ name = "ombugo-biometric-worker-2026"
 main = "index.js"
 compatibility_date = "2026-12-30"
 compatibility_flags = ["nodejs_compat"]
-SUPABASE_ANON_KEY = "sb_publishable_r7QO0xsB4nQoFU8NOO3fhg_PmW9cqE2"
+
 [[kv_namespaces]]
 binding = "KV_BINDING"
 id = "b2cf152526a54494a3767076ab173e5e"
+
 [vars]
 RP_NAME = "Ombugo Comprehensive School"
 RP_ID = "ombugo-school-1.vercel.app"
 ORIGIN = "https://ombugo-school-1.vercel.app"
 SUPABASE_URL = "https://rulcriwlcoriddqfvloa.supabase.co"
+SUPABASE_ANON_KEY = "sb_publishable_r7QO0xsB4nQoFU8NOO3fhg_PmW9cqE2"
