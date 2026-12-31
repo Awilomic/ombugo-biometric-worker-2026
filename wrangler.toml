@@ -2,7 +2,7 @@ name = "ombugo-biometric-worker-2026"
 main = "index.js"
 compatibility_date = "2026-12-30"
 compatibility_flags = ["nodejs_compat"]
-
+sb_publishable_r7Q00xsB4nQoFU8NO03fhg_PmW9cqE2
 [[kv_namespaces]]
 binding = "KV_BINDING"
 id = "b2cf152526a54494a3767076ab173e5e"
