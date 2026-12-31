@@ -1,4 +1,7 @@
-'@simplewebauthn/server';
+import {
+  generateRegistrationOptions, verifyRegistrationResponse,
+  generateAuthenticationOptions, verifyAuthenticationResponse
+} from '@simplewebauthn/server';
 
 const cors = (env) => ({
   'Access-Control-Allow-Origin': env.ORIGIN,
@@ -10,7 +13,7 @@ const json = (data, status=200, env) => new Response(JSON.stringify(data), {stat
 const b64 = (v) => btoa(String.fromCharCode(...new Uint8Array(v))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 async function db(env, path, init={}) {
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { ...init, headers:{ apikey:env.SUPABASE_SERVICE_ROLE_KEY, Authorization:`Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, 'Content-Type':'application/json', ...(init.headers||{}) }});
-  if (!r.ok) throw new Error(`Database request failed (${r.status}): ${await r.text()}`);
+  if (!r.ok) { const k=env.SUPABASE_SERVICE_ROLE_KEY||''; throw new Error(`Database request failed (${r.status}). Key check: ${k?k.slice(0,10):'MISSING'}, length ${k.length}`); }
   return r.status===204 ? null : r.json();
 }
 async function requireUser(req, env) {
@@ -49,8 +52,7 @@ export default {
    if(action==='auth-options') {
     const creds=await db(env,`ombugo_biometric_credentials?user_id=eq.${uid}&select=credential_id,transports`);
     if(!creds.length) throw new Error('No biometric credential registered for this teacher');
-    const options=await generateAuthenticationOptions({rpID:env.RP_ID,allowCredentials:creds.map(c=>({id:c.cr  if (!r.ok) { const k=env.SUPABASE_SERVICE_ROLE_KEY||''; throw new Error(`Database request failed (${r.status}). Key check: ${k?k.slice(0,10):'MISSING'}, length ${k.length}`); }
-      edential_id,type:'public-key',transports:c.transports||[]})),userVerification:'required'});
+    const options=await generateAuthenticationOptions({rpID:env.RP_ID,allowCredentials:creds.map(c=>({id:c.credential_id,type:'public-key',transports:c.transports||[]})),userVerification:'required'});
     await env.KV_BINDING.put(`auth:${uid}`,options.challenge,{expirationTtl:180}); return json(options,200,env);
    }
    if(action==='auth-verify') {
