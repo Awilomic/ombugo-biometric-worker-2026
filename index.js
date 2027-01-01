@@ -13,7 +13,7 @@ const json = (data, status=200, env) => new Response(JSON.stringify(data), {stat
 const b64 = (v) => btoa(String.fromCharCode(...new Uint8Array(v))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 async function db(env, path, init={}) {
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { ...init, headers:{ apikey:env.SUPABASE_SERVICE_ROLE_KEY, Authorization:`Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, 'Content-Type':'application/json', ...(init.headers||{}) }});
-  if (!r.ok) { const k=env.SUPABASE_SERVICE_ROLE_KEY||''; throw new Error(`Database request failed (${r.status}). Key check: ${k?k.slice(0,10):'MISSING'}, length ${k.length}`); }
+  if (!r.ok) throw new Error(`Database request failed (${r.status})`);
   return r.status===204 ? null : r.json();
 }
 async function requireUser(req, env) {
